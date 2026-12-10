@@ -67,6 +67,10 @@ type Page struct {
 	platform settingsPlatform
 }
 
+func (p *Page) SetServerAddress(address string) {
+	AddressInput.SetText(address)
+}
+
 func New(g guim.Guim) pages.Page {
 	p := &Page{
 		g: g,

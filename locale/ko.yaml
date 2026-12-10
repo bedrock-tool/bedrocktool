@@ -780,3 +780,8 @@ render_dimension:
   other: "차원 {{.Name}} 그리는 중"
 render_dimension_unknown:
   other: "월드에 차원 {{.Name}}이(가) 없습니다. 있는 차원: {{.List}}"
+
+nethernet_http_address:
+  other: "서버가 HTTPS 요청을 닫았으며 Bedrock 상태 요청에는 HTTP로 응답했습니다. 계속하려면 {{.Address}}를 사용하세요. HTTP 시그널링은 암호화되지 않습니다."
+gui_use_http_address:
+  other: "HTTP 주소 사용"

@@ -63,6 +63,7 @@ func (skin *Skin) writeMetadataJson(fs utils.WriterFS, filename string) error {
 	defer f.Close()
 	e := json.NewEncoder(f)
 	e.SetIndent("", "  ")
+	trusted, _ := skin.Trusted.Value()
 	return e.Encode(SkinMeta{
 		skin.SkinID,
 		skin.PremiumSkin,
@@ -70,7 +71,7 @@ func (skin *Skin) writeMetadataJson(fs utils.WriterFS, filename string) error {
 		skin.CapeID,
 		skin.SkinColour,
 		skin.ArmSize,
-		skin.Trusted,
+		trusted,
 		skin.PersonaPieces,
 	})
 }

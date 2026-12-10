@@ -1,6 +1,6 @@
 [submodule "gophertunnel"]
 	path = gophertunnel
-	url = https://github.com/bedrock-tool/gophertunnel.git
+	url = https://github.com/ayrzDev/gophertunnel.git
 [submodule "dragonfly"]
 	path = dragonfly
 	url = https://github.com/bedrock-tool/dragonfly.git

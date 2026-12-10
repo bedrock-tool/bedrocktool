@@ -249,6 +249,8 @@ github.com/sandertv/gophertunnel v1.51.1 h1:NTv8Yt8CI6Hg7xNOOP1b7mtqqScK1k+OPBlm
 github.com/sandertv/gophertunnel v1.51.1/go.mod h1:IhLg93aMPY/rKgB7lKxTzOZ6i11OgkL0WinVs+gMvlI=
 github.com/sandertv/gophertunnel v1.63.0 h1:18s5x1fKqt8JHh1hz+xuNAsQwJWPIKkOv6sN4wXyUTs=
 github.com/sandertv/gophertunnel v1.63.0/go.mod h1:hOjJWwzgmTw/Di+cYKVyoDxVtQINwqHVAYtgmTLo15A=
+github.com/sandertv/gophertunnel v1.64.0 h1:FZUEA3qta6APQ//MwSCaD1UYGgeMqhiKWcBZbhISC+k=
+github.com/sandertv/gophertunnel v1.64.0/go.mod h1:OpxxoP/hK8wJiy63u9ZADh3yZ/d1KpoZOY+m60e3zpc=
 github.com/segmentio/fasthash v1.0.3 h1:EI9+KE1EwvMLBWwjpRDc+fEM+prwxDYbslddQGtrmhM=
 github.com/segmentio/fasthash v1.0.3/go.mod h1:waKX8l2N8yckOgmSsXJi7x1ZfdKZ4x7KRMzBtS3oedY=
 github.com/shirou/gopsutil/v3 v3.24.5 h1:i0t8kL+kQTvpAYToeuiVk3TgDeKOFioZO3Ztz/iZ9pI=

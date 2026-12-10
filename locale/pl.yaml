@@ -796,3 +796,8 @@ render_dimension:
   other: "Rysowanie wymiaru {{.Name}}"
 render_dimension_unknown:
   other: "Świat nie ma wymiaru {{.Name}}; ma: {{.List}}"
+
+nethernet_http_address:
+  other: "Serwer zamknął żądanie HTTPS i odpowiedział na zapytanie o stan Bedrock przez HTTP. Aby kontynuować, użyj {{.Address}}. Sygnalizacja HTTP nie jest szyfrowana."
+gui_use_http_address:
+  other: "Użyj adresu HTTP"
