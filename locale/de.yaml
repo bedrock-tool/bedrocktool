@@ -778,3 +778,8 @@ render_dimension:
   other: "Zeichne Dimension {{.Name}}"
 render_dimension_unknown:
   other: "Die Welt hat keine Dimension {{.Name}}; vorhanden: {{.List}}"
+
+nethernet_http_address:
+  other: "Der Server hat die HTTPS-Anfrage beendet und seinen Bedrock-Status über HTTP gemeldet. Verwende zum Fortfahren {{.Address}}. Die HTTP-Signalisierung ist unverschlüsselt."
+gui_use_http_address:
+  other: "HTTP-Adresse verwenden"

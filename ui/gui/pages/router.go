@@ -21,6 +21,7 @@ import (
 	"github.com/bedrock-tool/bedrocktool/utils"
 	"github.com/bedrock-tool/bedrocktool/utils/auth"
 	"github.com/bedrock-tool/bedrocktool/utils/commands"
+	"github.com/bedrock-tool/bedrocktool/utils/connectinfo"
 	"github.com/sirupsen/logrus"
 	"golang.org/x/exp/slices"
 )
@@ -287,9 +288,19 @@ func (r *Router) Execute(cmd commands.Command, settings any) {
 		r.cmdCtxCancel = nil
 		if err != nil && !errors.Is(err, context.Canceled) {
 			logrus.Error(err)
-			r.PushPopup(popups.NewErrorPopup(r.g, err, false, func() {
+			popup := popups.NewErrorPopup(r.g, err, false, func() {
 				r.SwitchTo("settings")
-			}))
+			})
+			var suggestion *connectinfo.HTTPAddressError
+			if errors.As(err, &suggestion) {
+				popup.WithHTTPAddressAction(func() {
+					r.SwitchTo("settings")
+					if page, ok := r.currentPage.(interface{ SetServerAddress(string) }); ok {
+						page.SetServerAddress(suggestion.Address)
+					}
+				})
+			}
+			r.PushPopup(popup)
 		}
 
 		if page, ok := r.currentPage.(interface{ HaveFinishScreen() bool }); ok && page.HaveFinishScreen() {

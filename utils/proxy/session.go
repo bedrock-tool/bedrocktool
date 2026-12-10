@@ -754,6 +754,9 @@ func (s *Session) connectServer(ctx context.Context, rpHandler *resourcepacks.Re
 		if s.expectDisconnect {
 			return nil
 		}
+		if parsed.Kind == connectinfo.KindServer {
+			return connectinfo.SuggestHTTP(ctx, s.connectInfo.Value, address, err)
+		}
 		return err
 	}
 

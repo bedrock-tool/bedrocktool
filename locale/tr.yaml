@@ -780,3 +780,8 @@ render_dimension:
   other: "{{.Name}} boyutu çiziliyor"
 render_dimension_unknown:
   other: "Dünyada {{.Name}} boyutu yok; olanlar: {{.List}}"
+
+nethernet_http_address:
+  other: "Sunucu HTTPS bağlantı isteğini kapattı ve Bedrock durum sorgusuna HTTP üzerinden yanıt verdi. Devam etmek için {{.Address}} adresini kullan. HTTP sinyalleşmesi şifrelenmez."
+gui_use_http_address:
+  other: "HTTP adresini kullan"

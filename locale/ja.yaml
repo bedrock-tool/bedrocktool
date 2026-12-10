@@ -780,3 +780,8 @@ render_dimension:
   other: "ディメンション {{.Name}} を描画中"
 render_dimension_unknown:
   other: "ワールドにディメンション {{.Name}} はありません。あるもの: {{.List}}"
+
+nethernet_http_address:
+  other: "サーバーは HTTPS リクエストを閉じ、Bedrock の状態確認には HTTP で応答しました。続行するには {{.Address}} を使用してください。HTTP シグナリングは暗号化されません。"
+gui_use_http_address:
+  other: "HTTP アドレスを使う"

@@ -780,3 +780,8 @@ render_dimension:
   other: "正在绘制维度 {{.Name}}"
 render_dimension_unknown:
   other: "该世界没有维度 {{.Name}}；现有：{{.List}}"
+
+nethernet_http_address:
+  other: "服务器关闭了 HTTPS 请求，但通过 HTTP 返回了基岩版服务器状态。请使用 {{.Address}} 继续。HTTP 信令未加密。"
+gui_use_http_address:
+  other: "使用 HTTP 地址"

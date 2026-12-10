@@ -796,3 +796,8 @@ render_dimension:
   other: "Отрисовка измерения {{.Name}}"
 render_dimension_unknown:
   other: "В мире нет измерения {{.Name}}; есть: {{.List}}"
+
+nethernet_http_address:
+  other: "Сервер закрыл HTTPS-запрос и ответил на запрос состояния Bedrock по HTTP. Для продолжения используйте {{.Address}}. Сигнализация по HTTP не шифруется."
+gui_use_http_address:
+  other: "Использовать HTTP-адрес"
