@@ -312,7 +312,7 @@ func (w *World) QueueBlockUpdate(pos protocol.BlockPos, ridTo uint32, layer uint
 	w.blockUpdates[cp] = append(w.blockUpdates[cp], blockUpdate{rid: ridTo, pos: pos, layer: layer})
 }
 
-func (w *World) SetBlockNBT(pos cube.Pos, nbt map[string]any, merge bool) error {
+func (w *World) SetBlockNBT(pos cube.Pos, nbt map[string]any) error {
 	w.stateLock.Lock()
 	defer w.stateLock.Unlock()
 	chunkPos, _ := cubePosInChunk(pos)
@@ -325,13 +325,27 @@ func (w *World) SetBlockNBT(pos cube.Pos, nbt map[string]any, merge bool) error 
 		return nil
 	}
 
-	if merge {
-		maps.Copy(ch.BlockEntities[pos], nbt)
-	} else {
-		ch.BlockEntities[pos] = nbt
-	}
-
+	ch.BlockEntities[pos] = nbt
 	return w.storeChunkLocked(chunkPos, ch)
+}
+
+// MergeBlockNBT adds nbt to the block entity at pos. It returns false if
+// there is none: a menu may be opened where the world has no container.
+func (w *World) MergeBlockNBT(pos cube.Pos, nbt map[string]any) (bool, error) {
+	w.stateLock.Lock()
+	defer w.stateLock.Unlock()
+	chunkPos, _ := cubePosInChunk(pos)
+
+	ch, ok, err := w.loadChunkLocked(chunkPos)
+	if err != nil || !ok {
+		return false, err
+	}
+	existing := ch.BlockEntities[pos]
+	if existing == nil {
+		return false, nil
+	}
+	maps.Copy(existing, nbt)
+	return true, w.storeChunkLocked(chunkPos, ch)
 }
 
 func (w *World) StoreEntity(id entity.RuntimeID, es *entity.Entity) {
