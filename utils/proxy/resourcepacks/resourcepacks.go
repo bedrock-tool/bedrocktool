@@ -570,7 +570,7 @@ func (r *ResourcePackHandler) OnResourcePackStack(pk *packet.ResourcePackStack) 
 	}
 
 	r.log.Debug("starting game")
-	r.Server.Expect(packet.IDDimensionData, packet.IDStartGame)
+	r.Server.Expect(packet.IDDimensionData, packet.IDVoxelShapes, packet.IDStartGame)
 	_ = r.Server.WritePacket(&packet.ResourcePackClientResponse{Response: packet.PackResponseCompleted})
 	return nil
 }
@@ -841,6 +841,7 @@ func (r *ResourcePackHandler) ResourcePacks() []resource.Pack {
 
 var exemptedPacks = map[string]bool{
 	"0fba4063-dba1-4281-9b89-ff9390653530_1.0.0": true,
+	"44244b83-63dd-44f1-8371-f3afdec4807f_0.0.1": true,
 }
 
 func (r *ResourcePackHandler) hasPack(id uuid.UUID, version string) bool {
