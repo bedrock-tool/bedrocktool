@@ -309,8 +309,8 @@ func (w *worldsHandler) onConnect(_ *proxy.Session) bool {
 
 func (w *worldsHandler) currentWorld(fn func(world *worldstate.World)) {
 	w.worldStateMu.Lock()
+	defer w.worldStateMu.Unlock() // also after a panic, or saving would hang
 	fn(w.worldState)
-	w.worldStateMu.Unlock()
 }
 
 // setGenerator changes the generator of the world being saved, and of the

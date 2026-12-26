@@ -61,6 +61,8 @@ func (skin *Skin) writeMetadataJson(fs utils.WriterFS, filename string) error {
 		return errors.New(locale.Loc("failed_write", locale.Strmap{"Part": "Meta", "Path": filename, "Err": err}))
 	}
 	defer f.Close()
+	// empty when the server left the flag unset
+	trusted, _ := skin.Trusted.Value()
 	e := json.NewEncoder(f)
 	e.SetIndent("", "  ")
 	return e.Encode(SkinMeta{
@@ -70,7 +72,7 @@ func (skin *Skin) writeMetadataJson(fs utils.WriterFS, filename string) error {
 		skin.CapeID,
 		skin.SkinColour,
 		skin.ArmSize,
-		skin.Trusted,
+		trusted,
 		skin.PersonaPieces,
 	})
 }

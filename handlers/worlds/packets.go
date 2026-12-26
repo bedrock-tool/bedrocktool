@@ -198,7 +198,7 @@ func (w *worldsHandler) packetHandlerIngame(_pk packet.Packet, toServer bool, ti
 		p := pk.Position
 		pos := cube.Pos{int(p.X()), int(p.Y()), int(p.Z())}
 		w.currentWorld(func(world *worldstate.World) {
-			world.SetBlockNBT(pos, pk.NBTData, false)
+			world.SetBlockNBT(pos, pk.NBTData)
 		})
 
 	case *packet.ClientBoundMapItemData:
@@ -636,7 +636,7 @@ func (w *worldsHandler) packetHandlerIngame(_pk packet.Packet, toServer bool, ti
 		default:
 			// save content
 			existing, ok := w.serverState.openItemContainers[byte(pk.WindowID)]
-			if ok {
+			if ok && existing.Content != nil && int(pk.Slot) < len(existing.Content.Content) {
 				existing.Content.Content[pk.Slot] = pk.NewItem
 			}
 		}
@@ -660,7 +660,13 @@ func (w *worldsHandler) packetHandlerIngame(_pk packet.Packet, toServer bool, ti
 				break
 			}
 
-			if existing.Content == nil {
+			// remove it again
+			delete(w.serverState.openItemContainers, byte(pk.WindowID))
+
+			// opened on an entity: a server's menu or a chest minecart, there
+			// is no block at the position to put the items in
+			entityID := existing.OpenPacket.ContainerEntityUniqueID
+			if existing.Content == nil || (entityID != -1 && entityID != 0) {
 				break
 			}
 
@@ -672,18 +678,21 @@ func (w *worldsHandler) packetHandlerIngame(_pk packet.Packet, toServer bool, ti
 			}
 
 			// put into subchunk
+			var saved bool
 			w.currentWorld(func(world *worldstate.World) {
 				p := existing.OpenPacket.ContainerPosition
 				pos := cube.Pos{int(p.X()), int(p.Y()), int(p.Z())}
-				world.SetBlockNBT(pos, map[string]any{
+				var err error
+				saved, err = world.MergeBlockNBT(pos, map[string]any{
 					"Items": nbtconv.InvToNBT(inv),
-				}, true)
+				})
+				if err != nil {
+					w.log.WithField("packet", "ContainerClose").Error(err)
+				}
 			})
-
-			w.session.SendMessage(locale.Loc("saved_block_inv", nil))
-
-			// remove it again
-			delete(w.serverState.openItemContainers, byte(pk.WindowID))
+			if saved {
+				w.session.SendMessage(locale.Loc("saved_block_inv", nil))
+			}
 		}
 	}
 

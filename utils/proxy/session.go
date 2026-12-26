@@ -486,12 +486,15 @@ func (s *Session) Run() (err error) {
 	})
 
 	doProxy := func(client bool) {
+		// after RecoverGo, so the app stays open until a crash is reported
 		defer wg.Done()
-		if err := s.proxyLoop(s.ctx, client); err != nil {
-			if !errors.Is(err, context.Canceled) {
-				s.cancelCtx(err)
+		utils.RecoverGo(func() {
+			if err := s.proxyLoop(s.ctx, client); err != nil {
+				if !errors.Is(err, context.Canceled) {
+					s.cancelCtx(err)
+				}
 			}
-		}
+		})
 	}
 
 	// server to client

@@ -16,7 +16,7 @@ require (
 	github.com/dblezek/tga v0.0.0-20150626111426-80720cbc1017
 	github.com/denisbrodbeck/machineid v1.0.1
 	github.com/df-mc/dragonfly v0.11.6
-	github.com/df-mc/go-nethernet v1.0.27
+	github.com/df-mc/go-nethernet v1.0.28-0.20261213210855-140327f78d50
 	github.com/df-mc/go-playfab/v2 v2.0.3
 	github.com/df-mc/go-xsapi v1.0.1
 	github.com/df-mc/go-xsapi/v2 v2.0.3
@@ -33,7 +33,7 @@ require (
 	github.com/nicksnyder/go-i18n/v2 v2.7.0
 	github.com/rifflock/lfshook v0.0.0-20180920164130-b9218ef580f5
 	github.com/sandertv/go-raknet v1.15.2
-	github.com/sandertv/gophertunnel v1.63.0
+	github.com/sandertv/gophertunnel v1.64.1
 	github.com/shirou/gopsutil/v3 v3.24.5
 	github.com/sirupsen/logrus v1.10.2
 	github.com/tailscale/hujson v0.0.0-20260727124030-b80ff77dac4f
@@ -68,8 +68,10 @@ require (
 	github.com/nxadm/tail v1.4.11 // indirect
 	github.com/pion/datachannel v1.6.4 // indirect
 	github.com/pion/dtls/v3 v3.1.15 // indirect
+	github.com/pion/dtls/v4 v4.0.3 // indirect
 	github.com/pion/ice/v4 v4.4.8 // indirect
-	github.com/pion/interceptor v0.1.51 // indirect
+	github.com/pion/ice/v5 v5.0.0-rc.9 // indirect
+	github.com/pion/interceptor v1.0.0-rc.1 // indirect
 	github.com/pion/logging v0.2.4 // indirect
 	github.com/pion/mdns/v2 v2.2.2 // indirect
 	github.com/pion/randutil v0.1.0 // indirect
@@ -80,11 +82,14 @@ require (
 	github.com/pion/srtp/v3 v3.1.3 // indirect
 	github.com/pion/stun/v3 v3.0.0 // indirect
 	github.com/pion/stun/v4 v4.0.1 // indirect
+	github.com/pion/stun/v5 v5.0.0-rc.3 // indirect
 	github.com/pion/transport/v3 v3.0.7 // indirect
-	github.com/pion/transport/v5 v5.1.4 // indirect
+	github.com/pion/transport/v5 v5.1.6 // indirect
 	github.com/pion/turn/v4 v4.0.0 // indirect
 	github.com/pion/turn/v5 v5.1.3 // indirect
+	github.com/pion/turn/v6 v6.0.0-rc.1 // indirect
 	github.com/pion/webrtc/v4 v4.2.26 // indirect
+	github.com/pion/webrtc/v5 v5.0.0-rc.5 // indirect
 	github.com/power-devops/perfstat v0.0.0-20240221224432-82ca36839d55 // indirect
 	github.com/rogpeppe/go-internal v1.14.1 // indirect
 	github.com/segmentio/fasthash v1.0.3 // indirect
